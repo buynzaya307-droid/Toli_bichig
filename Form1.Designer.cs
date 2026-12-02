@@ -28,16 +28,17 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle13 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle14 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle15 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
             label1 = new Label();
-            label2 = new Label();
-            textBox1 = new TextBox();
+            lblLanguage = new Label();
+            lblSearch = new TextBox();
             cmbLanguage = new ComboBox();
-            label3 = new Label();
-            label4 = new Label();
+            lblWordsTitle = new Label();
+            lblSavedTitle = new Label();
             dgvWords = new DataGridView();
+            ColumnNo = new DataGridViewTextBoxColumn();
             colEnglish = new DataGridViewTextBoxColumn();
             colMongolian = new DataGridViewTextBoxColumn();
             colRussian = new DataGridViewTextBoxColumn();
@@ -66,23 +67,23 @@
             label1.Text = "Хайх:";
             label1.Click += label1_Click;
             // 
-            // label2
+            // lblLanguage
             // 
-            label2.AutoSize = true;
-            label2.Location = new Point(564, 17);
-            label2.Name = "label2";
-            label2.Size = new Size(36, 20);
-            label2.TabIndex = 1;
-            label2.Text = "Хэл:";
-            label2.Click += label2_Click;
+            lblLanguage.AutoSize = true;
+            lblLanguage.Location = new Point(564, 17);
+            lblLanguage.Name = "lblLanguage";
+            lblLanguage.Size = new Size(36, 20);
+            lblLanguage.TabIndex = 1;
+            lblLanguage.Text = "Хэл:";
+            lblLanguage.Click += label2_Click;
             // 
-            // textBox1
+            // lblSearch
             // 
-            textBox1.Location = new Point(63, 7);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(347, 27);
-            textBox1.TabIndex = 2;
-            textBox1.Text = "Хайх үг...";
+            lblSearch.Location = new Point(63, 7);
+            lblSearch.Name = "lblSearch";
+            lblSearch.Size = new Size(347, 27);
+            lblSearch.TabIndex = 2;
+            lblSearch.Text = "Хайх үг...";
             // 
             // cmbLanguage
             // 
@@ -93,30 +94,30 @@
             cmbLanguage.Size = new Size(151, 28);
             cmbLanguage.TabIndex = 3;
             // 
-            // label3
+            // lblWordsTitle
             // 
-            label3.AutoSize = true;
-            label3.Location = new Point(7, 71);
-            label3.Name = "label3";
-            label3.Size = new Size(103, 20);
-            label3.TabIndex = 4;
-            label3.Text = "toli.db · words";
+            lblWordsTitle.AutoSize = true;
+            lblWordsTitle.Location = new Point(7, 71);
+            lblWordsTitle.Name = "lblWordsTitle";
+            lblWordsTitle.Size = new Size(103, 20);
+            lblWordsTitle.TabIndex = 4;
+            lblWordsTitle.Text = "toli.db · words";
             // 
-            // label4
+            // lblSavedTitle
             // 
-            label4.AutoSize = true;
-            label4.Location = new Point(527, 74);
-            label4.Name = "label4";
-            label4.Size = new Size(163, 20);
-            label4.TabIndex = 5;
-            label4.Text = "saved.db · saved_words";
+            lblSavedTitle.AutoSize = true;
+            lblSavedTitle.Location = new Point(527, 74);
+            lblSavedTitle.Name = "lblSavedTitle";
+            lblSavedTitle.Size = new Size(163, 20);
+            lblSavedTitle.TabIndex = 5;
+            lblSavedTitle.Text = "saved.db · saved_words";
             // 
             // dgvWords
             // 
             dgvWords.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvWords.BackgroundColor = SystemColors.ButtonFace;
             dgvWords.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvWords.Columns.AddRange(new DataGridViewColumn[] { colEnglish, colMongolian, colRussian });
+            dgvWords.Columns.AddRange(new DataGridViewColumn[] { ColumnNo, colEnglish, colMongolian, colRussian });
             dgvWords.Location = new Point(12, 106);
             dgvWords.Name = "dgvWords";
             dgvWords.RowHeadersVisible = false;
@@ -124,6 +125,12 @@
             dgvWords.Size = new Size(305, 280);
             dgvWords.TabIndex = 6;
             dgvWords.CellContentClick += dgvWords_CellContentClick;
+            // 
+            // ColumnNo
+            // 
+            ColumnNo.HeaderText = "№";
+            ColumnNo.MinimumWidth = 6;
+            ColumnNo.Name = "ColumnNo";
             // 
             // colEnglish
             // 
@@ -146,30 +153,30 @@
             // dgvSavedWords
             // 
             dgvSavedWords.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle13.BackColor = Color.FromArgb(0, 192, 0);
-            dgvSavedWords.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle13;
+            dataGridViewCellStyle4.BackColor = Color.FromArgb(0, 192, 0);
+            dgvSavedWords.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
             dgvSavedWords.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvSavedWords.BackgroundColor = SystemColors.ButtonFace;
-            dataGridViewCellStyle14.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle14.BackColor = Color.ForestGreen;
-            dataGridViewCellStyle14.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle14.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle14.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle14.SelectionForeColor = Color.Chartreuse;
-            dataGridViewCellStyle14.WrapMode = DataGridViewTriState.True;
-            dgvSavedWords.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle14;
+            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = Color.ForestGreen;
+            dataGridViewCellStyle5.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle5.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle5.SelectionForeColor = Color.Chartreuse;
+            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
+            dgvSavedWords.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             dgvSavedWords.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvSavedWords.Columns.AddRange(new DataGridViewColumn[] { Column1 });
             dgvSavedWords.Location = new Point(343, 106);
             dgvSavedWords.Name = "dgvSavedWords";
-            dataGridViewCellStyle15.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle15.BackColor = SystemColors.HighlightText;
-            dataGridViewCellStyle15.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle15.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle15.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle15.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle15.WrapMode = DataGridViewTriState.True;
-            dgvSavedWords.RowHeadersDefaultCellStyle = dataGridViewCellStyle15;
+            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle6.BackColor = SystemColors.HighlightText;
+            dataGridViewCellStyle6.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle6.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle6.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle6.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.True;
+            dgvSavedWords.RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
             dgvSavedWords.RowHeadersVisible = false;
             dgvSavedWords.RowHeadersWidth = 51;
             dgvSavedWords.Size = new Size(127, 43);
@@ -266,11 +273,11 @@
             Controls.Add(btnAdd);
             Controls.Add(dgvSavedWords);
             Controls.Add(dgvWords);
-            Controls.Add(label4);
-            Controls.Add(label3);
+            Controls.Add(lblSavedTitle);
+            Controls.Add(lblWordsTitle);
             Controls.Add(cmbLanguage);
-            Controls.Add(textBox1);
-            Controls.Add(label2);
+            Controls.Add(lblSearch);
+            Controls.Add(lblLanguage);
             Controls.Add(label1);
             Name = "txtSearch";
             Text = "Form1";
@@ -286,16 +293,13 @@
         #endregion
 
         private Label label1;
-        private Label label2;
-        private TextBox textBox1;
+        private Label lblLanguage;
+        private TextBox lblSearch;
         private ComboBox cmbLanguage;
-        private Label label3;
-        private Label label4;
+        private Label lblWordsTitle;
+        private Label lblSavedTitle;
         private DataGridView dgvWords;
         private DataGridView dgvSavedWords;
-        private DataGridViewTextBoxColumn colEnglish;
-        private DataGridViewTextBoxColumn colMongolian;
-        private DataGridViewTextBoxColumn colRussian;
         private Button btnAdd;
         private Button btnEdit;
         private Button btnDelete;
@@ -305,5 +309,9 @@
         private DataGridViewTextBoxColumn Column1;
         private ToolStripStatusLabel toolStripStatusLabel1;
         private TextBox textBox2;
+        private DataGridViewTextBoxColumn ColumnNo;
+        private DataGridViewTextBoxColumn colEnglish;
+        private DataGridViewTextBoxColumn colMongolian;
+        private DataGridViewTextBoxColumn colRussian;
     }
 }
