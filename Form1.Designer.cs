@@ -28,9 +28,9 @@
         /// </summary>
         private void InitializeComponent()
         {
-            DataGridViewCellStyle dataGridViewCellStyle4 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle5 = new DataGridViewCellStyle();
-            DataGridViewCellStyle dataGridViewCellStyle6 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle1 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle2 = new DataGridViewCellStyle();
+            DataGridViewCellStyle dataGridViewCellStyle3 = new DataGridViewCellStyle();
             label1 = new Label();
             lblLanguage = new Label();
             txtSearch = new TextBox();
@@ -38,6 +38,10 @@
             lblWordsTitle = new Label();
             lblSavedTitle = new Label();
             dgvWords = new DataGridView();
+            ColumnNo = new DataGridViewTextBoxColumn();
+            colEnglish = new DataGridViewTextBoxColumn();
+            colMongolian = new DataGridViewTextBoxColumn();
+            colRussian = new DataGridViewTextBoxColumn();
             dgvSavedWords = new DataGridView();
             Column1 = new DataGridViewTextBoxColumn();
             btnAdd = new Button();
@@ -47,16 +51,13 @@
             btnSave = new Button();
             statusStrip1 = new StatusStrip();
             toolStripStatusLabel1 = new ToolStripStatusLabel();
-            ColumnNo = new DataGridViewTextBoxColumn();
-            colEnglish = new DataGridViewTextBoxColumn();
-            colMongolian = new DataGridViewTextBoxColumn();
-            colRussian = new DataGridViewTextBoxColumn();
             lblEnglish = new Label();
             txtEnglish = new TextBox();
             txtMongolian = new TextBox();
             lblMongolian = new Label();
             lblRussian = new Label();
             txtRussian = new TextBox();
+            btnAbout = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvWords).BeginInit();
             ((System.ComponentModel.ISupportInitialize)dgvSavedWords).BeginInit();
             statusStrip1.SuspendLayout();
@@ -128,33 +129,57 @@
             dgvWords.Size = new Size(488, 280);
             dgvWords.TabIndex = 6;
             // 
+            // ColumnNo
+            // 
+            ColumnNo.HeaderText = "№";
+            ColumnNo.MinimumWidth = 6;
+            ColumnNo.Name = "ColumnNo";
+            // 
+            // colEnglish
+            // 
+            colEnglish.HeaderText = "Англи";
+            colEnglish.MinimumWidth = 6;
+            colEnglish.Name = "colEnglish";
+            // 
+            // colMongolian
+            // 
+            colMongolian.HeaderText = "Монгол";
+            colMongolian.MinimumWidth = 6;
+            colMongolian.Name = "colMongolian";
+            // 
+            // colRussian
+            // 
+            colRussian.HeaderText = "Орос";
+            colRussian.MinimumWidth = 6;
+            colRussian.Name = "colRussian";
+            // 
             // dgvSavedWords
             // 
             dgvSavedWords.AllowUserToDeleteRows = false;
-            dataGridViewCellStyle4.BackColor = Color.FromArgb(0, 192, 0);
-            dgvSavedWords.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle1.BackColor = Color.FromArgb(0, 192, 0);
+            dgvSavedWords.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
             dgvSavedWords.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvSavedWords.BackgroundColor = SystemColors.ButtonFace;
-            dataGridViewCellStyle5.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle5.BackColor = Color.ForestGreen;
-            dataGridViewCellStyle5.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle5.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle5.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle5.SelectionForeColor = Color.Chartreuse;
-            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.True;
-            dgvSavedWords.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle2.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = Color.ForestGreen;
+            dataGridViewCellStyle2.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle2.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle2.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = Color.Chartreuse;
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.True;
+            dgvSavedWords.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvSavedWords.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvSavedWords.Columns.AddRange(new DataGridViewColumn[] { Column1 });
             dgvSavedWords.Location = new Point(527, 106);
             dgvSavedWords.Name = "dgvSavedWords";
-            dataGridViewCellStyle6.Alignment = DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle6.BackColor = SystemColors.HighlightText;
-            dataGridViewCellStyle6.Font = new Font("Segoe UI", 9F);
-            dataGridViewCellStyle6.ForeColor = SystemColors.WindowText;
-            dataGridViewCellStyle6.SelectionBackColor = SystemColors.Highlight;
-            dataGridViewCellStyle6.SelectionForeColor = SystemColors.HighlightText;
-            dataGridViewCellStyle6.WrapMode = DataGridViewTriState.True;
-            dgvSavedWords.RowHeadersDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle3.BackColor = SystemColors.HighlightText;
+            dataGridViewCellStyle3.Font = new Font("Segoe UI", 9F);
+            dataGridViewCellStyle3.ForeColor = SystemColors.WindowText;
+            dataGridViewCellStyle3.SelectionBackColor = SystemColors.Highlight;
+            dataGridViewCellStyle3.SelectionForeColor = SystemColors.HighlightText;
+            dataGridViewCellStyle3.WrapMode = DataGridViewTriState.True;
+            dgvSavedWords.RowHeadersDefaultCellStyle = dataGridViewCellStyle3;
             dgvSavedWords.RowHeadersVisible = false;
             dgvSavedWords.RowHeadersWidth = 51;
             dgvSavedWords.Size = new Size(230, 180);
@@ -228,30 +253,6 @@
             toolStripStatusLabel1.Size = new Size(168, 20);
             toolStripStatusLabel1.Text = "Нийт: 10 үг · Санасан: 0";
             // 
-            // ColumnNo
-            // 
-            ColumnNo.HeaderText = "№";
-            ColumnNo.MinimumWidth = 6;
-            ColumnNo.Name = "ColumnNo";
-            // 
-            // colEnglish
-            // 
-            colEnglish.HeaderText = "Англи";
-            colEnglish.MinimumWidth = 6;
-            colEnglish.Name = "colEnglish";
-            // 
-            // colMongolian
-            // 
-            colMongolian.HeaderText = "Монгол";
-            colMongolian.MinimumWidth = 6;
-            colMongolian.Name = "colMongolian";
-            // 
-            // colRussian
-            // 
-            colRussian.HeaderText = "Орос";
-            colRussian.MinimumWidth = 6;
-            colRussian.Name = "colRussian";
-            // 
             // lblEnglish
             // 
             lblEnglish.AutoSize = true;
@@ -300,11 +301,22 @@
             txtRussian.Size = new Size(125, 27);
             txtRussian.TabIndex = 19;
             // 
+            // btnAbout
+            // 
+            btnAbout.BackColor = Color.FromArgb(255, 192, 192);
+            btnAbout.Location = new Point(259, 204);
+            btnAbout.Name = "btnAbout";
+            btnAbout.Size = new Size(194, 62);
+            btnAbout.TabIndex = 20;
+            btnAbout.Text = "Тухай";
+            btnAbout.UseVisualStyleBackColor = false;
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 503);
+            Controls.Add(btnAbout);
             Controls.Add(txtRussian);
             Controls.Add(lblRussian);
             Controls.Add(lblMongolian);
@@ -364,5 +376,6 @@
         private Label lblMongolian;
         private Label lblRussian;
         private TextBox txtRussian;
+        private Button btnAbout;
     }
 }

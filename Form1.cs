@@ -111,6 +111,7 @@ namespace CSharp_лаборатори
             btnDelete.Click += btnDelete_Click;
             btnClear.Click += btnClear_Click;
             btnSave.Click += btnSave_Click;
+            btnAbout.Click += btnAbout_Click;
         }
 
         private void RefreshWordsGrid()
@@ -276,6 +277,24 @@ namespace CSharp_лаборатори
             }
 
             UpdateStatusLabel();
+        }
+
+        private void btnAbout_Click(object sender, EventArgs e)
+        {
+            string info =
+                "Толь бичиг\n" +
+                "Хувилбар: 1.0.0.1\n\n" +
+                "Англи – Монгол – Орос толь бичиг.\n\n" +
+                "Оюутны код: M.SW24D005\n" +
+                "Оюутан: Буянзаяа\n" +
+                "Хийсэн он 2026";
+
+            MessageBox.Show(
+                info,
+                "Програмын тухай",
+                MessageBoxButtons.OK,
+                MessageBoxIcon.Information
+            );
         }
 
         private void ClearInputs()
